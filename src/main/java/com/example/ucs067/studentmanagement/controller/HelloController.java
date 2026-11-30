@@ -5,6 +5,7 @@ import com.example.ucs067.studentmanagement.repository.CourseRepository;
 import com.example.ucs067.studentmanagement.Course;
 import com.example.ucs067.studentmanagement.Student;
 import com.example.ucs067.studentmanagement.repository.StudentRepository;
+import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -82,7 +83,6 @@ public class HelloController {
     @GetMapping("/student")
     public Student getStudent() {
         return new Student(
-                1,
                 "Rahul",
                 "rahul@example.com"
         );
@@ -96,7 +96,7 @@ public class HelloController {
 
     // POST - add a new student
     @PostMapping("/students")
-    public Student addStudent(@RequestBody Student student) {
+    public Student addStudent(@Valid @RequestBody Student student) {
         return studentRepository.save(student);
     }
 
@@ -112,7 +112,7 @@ public class HelloController {
     @PutMapping("/students/{id}")
     public ResponseEntity<Student> updateStudent(
             @PathVariable int id,
-            @RequestBody Student updatedStudent) {
+            @Valid @RequestBody Student updatedStudent) {
 
         return studentRepository.findById(id)
                 .map(student -> {
